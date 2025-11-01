@@ -78,7 +78,7 @@ class ProductController {
                 order = this.ordersMap.get(orderId);
             }
 
-            // Once the order is marked as completed, return the complete order details
+            // Once the order is marked as completed, return the complete order details req.params.id
             return res.status(201).json(order);
         } catch (error) {
             console.error(error);
@@ -110,20 +110,7 @@ class ProductController {
             res.status(500).json({ message: "Server error" });
         }
     }
-    async getProductsById(req, res, next) {
-        try {
-            const token = req.headers.authorization;
-            if (!token) {
-                return res.status(401).json({ message: "Unauthorized" });
-            }
-            const products = await Product.findById(req.params.id);
 
-            res.status(200).json(products);
-        } catch (error) {
-            console.error(error);
-            res.status(500).json({ message: "Server error" });
-        }
-    }
 
 }
 
