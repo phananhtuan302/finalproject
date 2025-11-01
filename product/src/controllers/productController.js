@@ -78,7 +78,7 @@ class ProductController {
                 order = this.ordersMap.get(orderId);
             }
 
-            // Once the order is marked as completed, return the complete order details req.params.id.
+            // Once the order is marked as completed, return the complete order details req.params.id
             return res.status(201).json(order);
         } catch (error) {
             console.error(error);
